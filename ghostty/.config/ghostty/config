@@ -54,6 +54,12 @@ font-style = Regular
 font-size = 11
 font-thicken = false
 
+# Start new terminals without inheriting the active shell's directory.
+#working-directory = home
+window-inherit-working-directory = false
+tab-inherit-working-directory = false
+split-inherit-working-directory = false
+
 # Give light text on the dark background a brighter, fuller appearance.
 alpha-blending = linear
 

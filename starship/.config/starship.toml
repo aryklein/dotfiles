@@ -30,7 +30,7 @@ format = '[$symbol$version \($workspace\)]($style) '
 disabled = false
 
 [git_branch]
-format = "[ $symbol$branch(:$remote_branch)]($style)"
+format = "[$symbol$branch(:$remote_branch)]($style)"
 style = "bold purple"
 symbol = " "
 
@@ -67,8 +67,9 @@ style = "dimmed white"
 
 [kubernetes]
 symbol = "󱃾 "
-format = " [$symbol$context/$namespace]($style) "
+format = ' [$symbol$context(/$namespace)]($style) '
 style = "bright-blue"
+detect_env_vars = ["STARSHIP_KUBE_VISIBLE"]
 disabled = false
 
 [python]

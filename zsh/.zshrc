@@ -182,6 +182,29 @@ export TENV_AUTO_INSTALL=true
 # starship prompt
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
+# Show the Kubernetes context only while editing a kubectl/kubecolor/k command.
+unset STARSHIP_KUBE_VISIBLE
+function starship_kube_visibility {
+    local show=0
+    [[ "$BUFFER" =~ '^[[:space:]]*(kubectl|kubecolor|k)([[:space:]]|$)' ]] && show=1
+    if (( show != ${+STARSHIP_KUBE_VISIBLE} )); then
+        if (( show )); then
+            export STARSHIP_KUBE_VISIBLE=1
+        else
+            unset STARSHIP_KUBE_VISIBLE
+        fi
+        zle reset-prompt
+    fi
+    return 0
+}
+function starship_kube_hide {
+    unset STARSHIP_KUBE_VISIBLE
+}
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget -Uz line-init starship_kube_visibility
+add-zle-hook-widget -Uz line-pre-redraw starship_kube_visibility
+add-zle-hook-widget -Uz line-finish starship_kube_hide
+
 # atuin shell integration
 command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh --disable-up-arrow)"
 
