@@ -3,6 +3,7 @@ format = """
 $directory\
 $git_branch\
 $git_status\
+$jobs\
 $character\
 """
 
@@ -13,6 +14,13 @@ $terraform\
 $status\
 $cmd_duration\
 $time"""
+
+[jobs]
+symbol = "✦"
+format = "[$symbol$number]($style) "
+style = "bold yellow"
+symbol_threshold = 1
+number_threshold = 1
 
 [status]
 format = '[$symbol$status]($style) '
@@ -71,6 +79,10 @@ format = ' [$symbol$context(/$namespace)]($style) '
 style = "bright-blue"
 detect_env_vars = ["STARSHIP_KUBE_VISIBLE"]
 disabled = false
+
+[[kubernetes.contexts]]
+context_pattern = ".*[pP][rR][oO][dD].*"
+style = "bold fg:208"
 
 [python]
 format = "[$symbol$virtualenv]($style) "

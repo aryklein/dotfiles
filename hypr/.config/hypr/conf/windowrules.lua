@@ -3,7 +3,7 @@ hl.window_rule({
     float = true,
     size = { "monitor_w*0.5", "monitor_h*0.7" },
     center = true,
-    match = { class = "^(floating_shell)$" },
+    match = { class = "^(floating_shell|com\\.ghostty\\.floating-shell)$" },
 })
 
 hl.window_rule({

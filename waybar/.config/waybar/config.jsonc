@@ -44,7 +44,7 @@
       "format-icons": {
           "default": ["", "", " "]
       },
-      "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"kitty --class floating_shell pulsemixer\")'",
+      "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"ghostty --class=com.ghostty.floating-shell --gtk-single-instance=false --confirm-close-surface=false -e pulsemixer\")'",
       "on-scroll-up": "bash \"$HOME/.config/hypr/scripts/hardware-controls.sh\" volume-up",
       "on-scroll-down": "bash \"$HOME/.config/hypr/scripts/hardware-controls.sh\" volume-down"
   },
