@@ -11,6 +11,14 @@ window rules, and keybindings. Shared commands live in `conf/variables.lua`;
 monitor settings used at startup and by toggle bindings live in
 `conf/monitor-profiles.lua`. Helper scripts live in `scripts/`.
 
+### Automatic laptop display
+
+`conf/monitors.lua` disables `eDP-1` when `DP-1` becomes active and restores
+the laptop display when `DP-1` disconnects. The policy also runs at startup,
+on config reload, and when opening the lid. HDMI does not affect this policy.
+Manual display toggles remain available until the next DP-1 transition,
+reload, or lid-open event.
+
 ## Legacy Hyprland files
 
 `hyprland.conf`, `conf/*.conf`, and `theme-mocha.conf` are retained as legacy

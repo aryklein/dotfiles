@@ -77,7 +77,7 @@ hl.bind("switch:on:Lid Switch", function()
 end, { locked = true })
 
 hl.bind("switch:off:Lid Switch", function()
-    hl.monitor(laptop_monitor)
+    require("conf/monitors").apply_laptop_policy(true)
 end, { locked = true })
 
 hl.bind("SUPER + minus", function()
