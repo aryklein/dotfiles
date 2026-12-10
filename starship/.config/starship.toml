@@ -82,7 +82,7 @@ disabled = false
 
 [[kubernetes.contexts]]
 context_pattern = ".*[pP][rR][oO][dD].*"
-style = "bold fg:208"
+style = "fg:208"
 
 [python]
 format = "[$symbol$virtualenv]($style) "
